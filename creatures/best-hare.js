@@ -1,35 +1,35 @@
-// The best hare of generation 100. Number 16149, born in generation 99, 84 mothers before it.
+// The best hare of generation 105. Number 16956, born in generation 104, 88 mothers before it.
 // Nobody wrote this code. It evolved.
 function think() {
   if (foodSide < -0.47) {
-    if (friendSide < -1) {
-      return run;
+    if (otherSide < 0.49) {
+      return right;
     } else {
-      if (otherSide < 0.25) {
-        return right;
-      } else {
-        if (energy < 49 || otherFar < 28) {
+      if (foodSide < -1) {
+        if (friendFar > foodFar) {
           return run;
         } else {
-          if (foodFar < 19) {
-            return run;
-          } else {
-            if (foodSide < 0.11) {
-              if (luck < 0.34) {
-                return right;
-              } else {
-                return right;
-              }
+          return right;
+        }
+      } else {
+        if (foodSide < 0.11) {
+          return run;
+        } else {
+          if (otherSide < 0.25) {
+            if (energy > 70) {
+              return right;
             } else {
-              if (otherFar > 34) {
-                if (luck < 0.2) {
-                  return right;
-                } else {
-                  return left;
-                }
+              if (luck > 0.98) {
+                return run;
               } else {
-                return right;
+                return run;
               }
+            }
+          } else {
+            if (energy < 60 || otherFar < 32) {
+              return run;
+            } else {
+              return right;
             }
           }
         }
@@ -39,7 +39,7 @@ function think() {
     if (foodSide < 0.11) {
       return run;
     } else {
-      if (otherSide < 0.47) {
+      if (otherSide < 0.22) {
         return right;
       } else {
         if (energy < 60 || otherFar < 27) {
