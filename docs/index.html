@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Nobody wrote this code</title>
+<meta name="description" content="Hares and foxes live from small programs that no person wrote. The programs evolve. Watch them live and see each one think.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--field:#a9cb62;--deep:#3d5a26;--paper:#f7f3e3;--ink:#20301a;--fox:#d9541e;--hare:#7a5c3e;--lit:#ffe36e}
+body.summer{--field:#c9cf5a;--deep:#6b5f1c}body.autumn{--field:#dba75c;--deep:#7a4218}body.winter{--field:#dfe9ee;--deep:#41606e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--field);color:var(--ink);font:17px/1.55 "Bricolage Grotesque",system-ui,sans-serif;transition:background .6s}
+header,section{max-width:1240px;margin:0 auto;padding:0 22px}
+h1{font-weight:800;font-size:clamp(2.4rem,7vw,5rem);line-height:.98;letter-spacing:-.03em;margin:0;padding-top:28px}
+h2{font-weight:800;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+p{max-width:66ch;margin:10px 0}
+button{font:600 1rem "Bricolage Grotesque",sans-serif;color:var(--paper);background:var(--deep);border:0;padding:10px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--lit);color:var(--ink)}
+:focus-visible{outline:3px solid var(--fox);outline-offset:2px}
+.live{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(290px,1fr);margin-top:20px;border:4px solid var(--ink)}
+canvas#field{display:block;width:100%;cursor:pointer;background:var(--field)}
+.mind{background:var(--ink);color:var(--paper);display:flex;flex-direction:column;min-height:0;position:relative}
+.mind .who{padding:12px 16px 8px;line-height:1.35}.mind b{font-size:1.15rem}
+pre{margin:0;font:13px/1.5 "JetBrains Mono",monospace;white-space:pre;overflow:auto;flex:1 1 0;min-height:200px;padding:4px 0 14px}
+pre span{display:block;padding:0 16px;color:#a9b69d;width:max-content;min-width:100%}
+pre span.on{background:#3a4d2f;color:#fff}pre span.end{background:var(--lit);color:var(--ink);font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}.bar span{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.sheet{background:var(--paper);margin-top:64px;padding:56px 0 40px}
+.sheet section+section{margin-top:72px}
+.past{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.past pre{background:var(--ink);color:var(--paper);height:430px;flex:none}
+input[type=range]{width:100%;accent-color:var(--fox)}
+.said{font-size:1.25rem;line-height:1.35;min-height:5.6em;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto;margin-top:10px}svg text{font:600 14px "Bricolage Grotesque",sans-serif;fill:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+footer{background:var(--paper);padding:0 0 40px}footer p{max-width:1240px;margin:0 auto;padding:0 22px}a{color:var(--fox)}
+@media(max-width:860px){.live,.past,.two{grid-template-columns:1fr}.mind pre{height:290px;flex:none}.past pre{height:330px}.bar span{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Nobody wrote this code</h1>
+  <p id="intro"></p>
+  <div class="live">
+    <canvas id="field" width="960" height="540" role="img" aria-label="A field with hares and foxes that move by their own code"></canvas>
+    <div class="mind"><div class="who" id="who"></div><pre id="mind" tabindex="0" aria-label="The code of the chosen creature"></pre></div>
+  </div>
+  <div class="bar"><button id="first">The first creatures</button><button id="today">Today's creatures</button><button id="again">New match</button><button id="pause">Pause</button><span id="count"></span></div>
+</header>
+<div class="sheet">
+<section>
+  <h2>How a creature got its code</h2>
+  <p>Drag from the first mother to the best creature of today. Each step is one birth, and each change is a mistake in copying that turned out well enough to survive.</p>
+  <div class="bar"><button id="h">Best hare</button><button id="f">Best fox</button></div>
+  <div class="past" style="margin-top:16px"><div><input id="step" type="range" min="0" value="0" aria-label="Step in the family line"><p id="where"></p><p class="said" id="said"></p></div><pre id="old" tabindex="0" aria-label="The code of this ancestor"></pre></div>
+</section>
+<section>
+  <h2>Are they really getting better?</h2>
+  <p>Every fifth generation takes the same exam in the same 12 worlds, against the random creatures of the first day.</p>
+  <div class="two"><div><b>Grass eaten by one hare</b><svg id="c1" viewBox="0 0 560 250" role="img"></svg></div><div><b>Hares caught by one fox</b><svg id="c2" viewBox="0 0 560 250" role="img"></svg></div></div>
+</section>
+<section>
+  <h2>How it works</h2>
+  <p>The first creatures got random code. In every generation 120 hares and 60 foxes play four matches. Hares score by eating and staying alive, foxes by catching. Good ones have more children, and a child is a copy of its mother with small random mistakes, sometimes with a piece from a second parent. That is all. No AI model and no person picks the changes.</p>
+  <p>I did write the world: the rules, what a creature can sense and its five actions, left, right, walk, run and rest. Turning towards food or away from a fox was never written. It had to be found.</p>
+  <p>To read the code: <i>foodSide</i> below 0 means the food is on the left, above 0 on the right, and <i>foodFar</i> is the distance. Food is grass for a hare and a hare for a fox. <i>other</i> is the nearest fox for a hare, and the nearest grass for a fox. <i>luck</i> is a random number.</p>
+  <p>A few generations run every day by themselves, and the season changes every 30 generations. Because both sides keep changing, better hares can still lose to better foxes.</p>
+</section>
+</div>
+<footer><p>Built by <a href="https://github.com/Asadullahqadir-1">Asad Ullah Qadir</a>. <a href="https://github.com/Asadullahqadir-1/evolving-code">Code of the world</a></p></footer>
+<script type="module">
+import { makeWorld, step, sense, think, testText, RULES, season, codeText } from './sim.js';
+const $ = id => document.getElementById(id), data = await (await fetch('world.json')).json(), line = data.line;
+const [when, grass] = season(data.generation); document.body.className = when;
+$('intro').textContent = `These hares and foxes live from small programs that no person wrote. The code started random on ${nice(data.started)} and has evolved for ${data.generation} generations. It is ${when} now. Click any creature to watch it think.`;
+function nice(d) { return new Date(d + 'T00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
+
+/* code on the screen, with the lines that are being used right now */
+function show(pre, code) {
+  pre.replaceChildren(); let n = 0;
+  const add = (depth, text) => { const s = document.createElement('span'); s.textContent = '  '.repeat(depth) + text; pre.append(s); n++; return s; };
+  const write = (c, d) => { if (c.do) return { end: add(d, `return ${c.do};`) }; const t = add(d, `if (${testText(c.if).replace(/^\((.*)\)$/, '$1')}) {`), yes = write(c.then, d + 1); const e = add(d, '} else {'), no = write(c.else, d + 1); add(d, '}'); return { t, e, yes, no }; };
+  add(0, 'function think() {'); const tree = write(code, 1); add(0, '}'); return tree;
+}
+function light(tree, path) {
+  for (const s of $('mind').querySelectorAll('.on,.end')) s.className = '';
+  let c = tree; for (const yes of path) { c.t.className = 'on'; if (!yes) c.e.className = 'on'; c = yes ? c.yes : c.no; }
+  c.end.className = 'end'; const p = $('mind'), y = c.end.offsetTop - p.offsetTop; if (y < p.scrollTop || y > p.scrollTop + p.clientHeight - 30) p.scrollTop = y - p.clientHeight / 2;
+}
+
+/* pictures */
+const INK = { w: '#fffaf0', b: '#8a6b4c', d: '#20301a', o: '#d9541e', p: '#eaa08e', k: '#3b2418' };
+const ART = { hare: ['.....bb..', '.....bb.b', '.....bbbb', '....bbbdb', '.bbbbbbbp', 'wbbbbbbb.', '.bbbbbb..', '.bb...b..'], fox: ['.......o.o.', '.......ooo.', 'w......odoo', 'oo.oooooooow', '.ooooooooww.', '...ooooooo..', '...oo..oo...', '...kk..kk...'] };
+const art = Object.fromEntries(Object.entries(ART).map(([k, rows]) => { const c = document.createElement('canvas'); c.width = Math.max(...rows.map(r => r.length)); c.height = rows.length; const g = c.getContext('2d'); rows.forEach((r, y) => [...r].forEach((ch, x) => { if (INK[ch]) { g.fillStyle = INK[ch]; g.fillRect(x, y, 1, 1); } })); return [k, c]; }));
+const g = $('field').getContext('2d'), S = 960 / RULES.width, tufts = Array.from({ length: 90 }, (_, i) => [(i * 137.5) % 960, (i * 83.7) % 540]);
+
+let world, me, tree, mode, seed = Math.floor(Math.random() * 1e6), puffs = [], paused = matchMedia('(prefers-reduced-motion: reduce)').matches, over = 0;
+const team = (kind, n) => mode === 'first' ? data.founders[kind].slice(0, n) : data[kind].slice(0, n).map(id => line[id].code);
+function start(which = mode) {
+  mode = which; world = makeWorld(team('hare', RULES.hares), team('fox', RULES.foxes), seed++, grass); puffs = []; over = 0;
+  $('first').setAttribute('aria-pressed', mode === 'first'); $('today').setAttribute('aria-pressed', mode === 'today'); choose(world.all[0]); draw();
+}
+function choose(c) {
+  me = c; tree = show($('mind'), c.code); const id = mode === 'today' ? data[c.kind][c.i] : 0;
+  $('who').innerHTML = ''; const b = document.createElement('b'); b.textContent = `This ${c.kind}'s mind`; $('who').append(b, document.createElement('br'), id ? `Number ${id}, born in generation ${line[id].born}` : 'One of the first, with random code');
+}
+function draw() {
+  g.fillStyle = getComputedStyle(document.body).getPropertyValue('--field'); g.fillRect(0, 0, 960, 540);
+  g.fillStyle = 'rgba(32,48,26,.10)'; for (const [x, y] of tufts) { g.fillRect(x, y, 3, 9); g.fillRect(x + 5, y + 3, 3, 6); }
+  for (const p of world.grass) { const x = p.x * S, y = p.y * S; g.fillStyle = when === 'winter' ? '#4e7d4a' : '#2f7a2c'; g.fillRect(x - 6, y - 6, 3, 9); g.fillRect(x - 1, y - 9, 3, 12); g.fillRect(x + 4, y - 6, 3, 9); }
+  if (me.alive) {
+    const alive = k => world.all.filter(c => c.kind === k && c.alive), s = { ...world, r: () => .5 }, { food, senses } = sense(s, me, alive('hare'), alive('fox')), path = [];
+    think(me.code, senses, path); if (!me.nap) light(tree, path);
+    if (food.it && Math.abs(food.it.x - me.x) < 60 && Math.abs(food.it.y - me.y) < 60) { g.strokeStyle = 'rgba(32,48,26,.55)'; g.lineWidth = 2; g.setLineDash([5, 6]); g.beginPath(); g.moveTo(me.x * S, me.y * S); g.lineTo(food.it.x * S, food.it.y * S); g.stroke(); g.setLineDash([]); }
+    g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.arc(me.x * S, me.y * S, 27, 0, 7); g.stroke();
+  }
+  g.imageSmoothingEnabled = false;
+  for (const c of world.all) {
+    if (!c.alive) continue; const a = art[c.kind], z = c.kind === 'fox' ? 4 : 3, hop = c.act === 'run' && !c.nap ? Math.abs(Math.sin(world.tick * .7 + c.i)) * 6 : 0;
+    g.save(); g.translate(Math.round(c.x * S), Math.round(c.y * S - hop)); if (Math.cos(c.turn) < 0) g.scale(-1, 1); g.drawImage(a, -a.width * z / 2, -a.height * z / 2, a.width * z, a.height * z); g.restore();
+    if (c.nap) { g.fillStyle = '#20301a'; g.font = '700 16px "JetBrains Mono"'; g.fillText('z', c.x * S + 18, c.y * S - 18 - (world.tick % 20) / 3); }
+  }
+  for (const p of puffs) { g.fillStyle = `rgba(255,250,240,${1 - p.age / 18})`; for (let i = 0; i < 7; i++) g.fillRect(p.x * S + Math.cos(i * .9) * p.age * 2.4 - 4, p.y * S + Math.sin(i * .9) * p.age * 2.4 - 4, 8, 8); }
+  const h = world.all.filter(c => c.kind === 'hare'), left = h.filter(c => c.alive).length;
+  $('count').textContent = `${left} of ${h.length} hares alive, ${h.reduce((n, c) => n + c.eaten, 0)} grass eaten` + (over ? '. Match over' : '');
+}
+let last = 0;
+function frame(t) {
+  if (!paused && t - last > 40) {
+    last = t;
+    if (world.tick < RULES.ticks && world.all.some(c => c.kind === 'hare' && c.alive)) {
+      step(world); puffs = puffs.map(p => ({ ...p, age: p.age + 1 })).filter(p => p.age < 18).concat(world.events.map(e => ({ ...e, age: 0 })));
+      if (!me.alive) choose(world.all.find(c => c.alive && c.kind === me.kind) || world.all.find(c => c.alive) || me);
+    } else if (++over > 90) start();
+    draw();
+  }
+  requestAnimationFrame(frame);
+}
+$('first').onclick = () => start('first'); $('today').onclick = () => start('today'); $('again').onclick = () => start();
+const label = () => $('pause').textContent = paused ? 'Play' : 'Pause'; $('pause').onclick = () => { paused = !paused; label(); }; label();
+$('field').onclick = e => { const b = $('field').getBoundingClientRect(), x = (e.clientX - b.left) / b.width * RULES.width, y = (e.clientY - b.top) / b.height * RULES.height; const c = world.all.filter(c => c.alive).sort((p, q) => Math.hypot(p.x - x, p.y - y) - Math.hypot(q.x - x, q.y - y))[0]; if (c) { choose(c); draw(); } };
+
+/* the family line */
+let chain;
+function family(kind) {
+  chain = []; for (let id = data[kind][0]; id; id = line[id].mother) chain.unshift(id);
+  $('h').setAttribute('aria-pressed', kind === 'hare'); $('f').setAttribute('aria-pressed', kind === 'fox'); $('step').max = chain.length - 1; $('step').value = 0; past();
+}
+function past() {
+  const i = +$('step').value, c = line[chain[i]]; show($('old'), c.code);
+  $('where').textContent = i === 0 ? `The first mother, generation ${c.born}` : `Birth ${i} of ${chain.length - 1}, generation ${c.born}`;
+  $('said').textContent = i === 0 ? 'Random code. Nothing in it has a purpose yet.' : c.change ? c.change[0].toUpperCase() + c.change.slice(1) : 'A perfect copy, no change.';
+}
+$('h').onclick = () => family('hare'); $('f').onclick = () => family('fox'); $('step').oninput = past;
+
+/* the exam */
+function chart(id, key, color) {
+  const d = data.history, top = Math.max(...d.map(p => p[key])) * 1.12, G = Math.max(1, d.at(-1).g), X = v => 44 + v / G * 496, Y = v => 216 - v / top * 196, s = $(id), el = (n, a, t) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; s.append(e); };
+  for (const v of [0, top / 1.12]) { el('line', { x1: 44, x2: 540, y1: Y(v), y2: Y(v), stroke: '#20301a', 'stroke-opacity': .25 }); el('text', { x: 36, y: Y(v) + 5, 'text-anchor': 'end' }, +v.toFixed(1)); }
+  el('polyline', { points: d.map(p => `${X(p.g)},${Y(p[key])}`).join(' '), fill: 'none', stroke: color, 'stroke-width': 4, 'stroke-linejoin': 'round' });
+  el('text', { x: 44, y: 240 }, 'first day'); el('text', { x: 540, y: 240, 'text-anchor': 'end' }, `generation ${d.at(-1).g}`);
+  s.setAttribute('aria-label', `From ${d[0][key]} in the first generation to ${d.at(-1)[key]} in generation ${d.at(-1).g}`);
+}
+chart('c1', 'hare', '#7a5c3e'); chart('c2', 'fox', '#d9541e');
+family('hare'); start('today'); requestAnimationFrame(frame);
+</script>
+</body>
+</html>

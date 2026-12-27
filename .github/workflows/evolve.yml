@@ -1,0 +1,29 @@
+# Every day a few new generations are born. Nobody writes their code.
+name: evolve
+on:
+  schedule:
+    - cron: "13 1 * * *"  # 6:13 in Pakistan
+  workflow_dispatch:
+    inputs:
+      generations:
+        default: "5"
+permissions:
+  contents: write
+concurrency: evolve
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node evolve.mjs "$GENERATIONS"
+        env:
+          GENERATIONS: ${{ inputs.generations || '5' }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/world.json creatures
+          git commit -m "Generation $(node -p "JSON.parse(require('fs').readFileSync('docs/world.json')).generation")"
+          git push
