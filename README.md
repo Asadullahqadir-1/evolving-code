@@ -2,6 +2,8 @@
 
 Hares and foxes live in a small field. Each one is a small program, and no person wrote it. The code started random and evolves a little every day.
 
+**[Watch them live](https://evolving-code.vercel.app)**
+
 ![Hares and foxes in a field, and the code of one hare with the line it is using right now](docs/preview.png)
 
 Look at the best code of today: [best hare](creatures/best-hare.js) and [best fox](creatures/best-fox.js).
