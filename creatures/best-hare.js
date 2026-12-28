@@ -1,35 +1,39 @@
-// The best hare of generation 105. Number 16956, born in generation 104, 88 mothers before it.
+// The best hare of generation 110. Number 17769, born in generation 109, 92 mothers before it.
 // Nobody wrote this code. It evolved.
 function think() {
-  if (foodSide < -0.47) {
-    if (otherSide < 0.49) {
+  if (foodSide < -0.24) {
+    if (otherSide < 0.25) {
       return right;
     } else {
-      if (foodSide < -1) {
-        if (friendFar > foodFar) {
-          return run;
-        } else {
-          return right;
-        }
+      if (energy < 42 || otherFar < 27) {
+        return run;
       } else {
-        if (foodSide < 0.11) {
-          return run;
-        } else {
-          if (otherSide < 0.25) {
-            if (energy > 70) {
-              return right;
+        if (friendSide > 0.74) {
+          if (otherSide < -0.4) {
+            return walk;
+          } else {
+            if (friendSide > -0.54) {
+              return left;
             } else {
-              if (luck > 0.98) {
-                return run;
-              } else {
-                return run;
-              }
+              return rest;
+            }
+          }
+        } else {
+          if (foodSide < 0.11) {
+            if (luck < 0.33) {
+              return walk;
+            } else {
+              return run;
             }
           } else {
-            if (energy < 60 || otherFar < 32) {
-              return run;
+            if (foodSide < 0.11) {
+              return left;
             } else {
-              return right;
+              if (friendFar > foodFar) {
+                return run;
+              } else {
+                return right;
+              }
             }
           }
         }
@@ -39,10 +43,10 @@ function think() {
     if (foodSide < 0.11) {
       return run;
     } else {
-      if (otherSide < 0.22) {
+      if (otherSide < 0.25) {
         return right;
       } else {
-        if (energy < 60 || otherFar < 27) {
+        if (energy < 60 || otherFar < 25) {
           return run;
         } else {
           return right;
