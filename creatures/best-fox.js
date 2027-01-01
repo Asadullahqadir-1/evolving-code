@@ -1,49 +1,45 @@
-// The best fox of generation 125. Number 20088, born in generation 123, 99 mothers before it.
+// The best fox of generation 130. Number 21070, born in generation 129, 104 mothers before it.
 // Nobody wrote this code. It evolved.
 function think() {
   if (foodSide < 0.2) {
-    if (foodSide < -0.12) {
+    if (foodSide < 0.01) {
       if (otherFar > friendFar) {
         if (otherSide > -1) {
           return left;
         } else {
-          return walk;
-        }
-      } else {
-        return left;
-      }
-    } else {
-      if (energy > 29) {
-        return run;
-      } else {
-        if (friendFar < 33) {
-          return run;
-        } else {
-          return walk;
-        }
-      }
-    }
-  } else {
-    if (friendSide > -0.65 || luck > 0) {
-      return right;
-    } else {
-      if (friendSide > -0.59) {
-        if (luck > otherSide) {
-          return run;
-        } else {
-          if (foodSide > luck) {
-            if (luck < 0.72) {
-              return run;
+          if (luck < 0.25) {
+            if (foodFar > 24) {
+              return rest;
             } else {
-              return run;
+              return left;
             }
           } else {
-            return right;
+            return left;
           }
         }
       } else {
-        return left;
+        if (otherSide < -0.46) {
+          if (foodSide > otherSide) {
+            return walk;
+          } else {
+            return run;
+          }
+        } else {
+          return left;
+        }
+      }
+    } else {
+      if (foodFar > otherFar || otherSide > 0.85) {
+        if (luck > 0.08) {
+          return run;
+        } else {
+          return left;
+        }
+      } else {
+        return run;
       }
     }
+  } else {
+    return right;
   }
 }
